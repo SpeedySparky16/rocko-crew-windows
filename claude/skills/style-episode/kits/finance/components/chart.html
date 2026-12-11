@@ -1,0 +1,96 @@
+<template>
+  <!-- finance / chart: line (draws on, last point called out) or bar (grows). Geometry is computed once from the data.
+       Fields: title, note, unit (prefix like "$"), kind: line|bar, points[{label, value}] -->
+  <style>
+{{{fontface}}}
+    #root { position: absolute; inset: 0; overflow: hidden; {{{palette}}} background: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 80px 80px; }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-title { position: absolute; left: 192px; top: 120px; width: 1200px; font-family: "ec-display", sans-serif; font-weight: 800;
+      font-size: 64px; line-height: 1.05; color: var(--ink); }
+    #{{sid}}-note { position: absolute; left: 192px; top: 200px; width: 1200px; font-family: "ec-body", sans-serif; font-size: 30px; color: var(--muted); }
+    #{{sid}}-stamp { position: absolute; left: 1330px; top: 126px; padding: 10px 18px; border: 3px solid var(--accent2); color: var(--accent2);
+      font-family: "ec-mono", monospace; font-weight: 700; font-size: 28px; letter-spacing: 3px; }
+    #{{sid}}-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #{{sid}}-svg text { font-family: "ec-mono", monospace; font-size: 28px; fill: var(--muted); }
+    #{{sid}}-svg .v { font-family: "ec-display", sans-serif; font-weight: 800; font-size: 30px; fill: var(--ink); }
+    #{{sid}}-call { position: absolute; left: 0; top: 0; padding: 12px 22px; border-radius: 12px; background: var(--accent2); color: #111;
+      font-family: "ec-display", sans-serif; font-weight: 800; font-size: 40px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <script type="application/json" id="{{sid}}-data">{{{json}}}</script>
+    <div id="{{sid}}-stage">
+      <div id="{{sid}}-title">{{title}}</div>
+      <div id="{{sid}}-note">{{note}}</div>
+      {{#example}}<div id="{{sid}}-stamp">EXAMPLE DATA · INVENTED</div>{{/example}}
+      <svg id="{{sid}}-svg" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+        <defs>
+          <linearGradient id="{{sid}}-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color: var(--accent); stop-opacity: 0.35" />
+            <stop offset="1" style="stop-color: var(--accent); stop-opacity: 0" />
+          </linearGradient>
+        </defs>
+        <g id="{{sid}}-grid"></g>
+        <path id="{{sid}}-area" d="" style="fill: url(#{{sid}}-fill)" />
+        <path id="{{sid}}-line" d="" fill="none" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--accent)" />
+        <g id="{{sid}}-marks"></g>
+      </svg>
+      <div id="{{sid}}-call"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const d = JSON.parse(document.getElementById("{{sid}}-data").textContent);
+    const pts = d.points, unit = d.unit || "", NS = "http://www.w3.org/2000/svg";
+    const X0 = 300, X1 = 1640, Y0 = 880, Y1 = 330;
+    const top = (() => { const m = Math.max(...pts.map((p) => p.value)); const step = Math.pow(10, Math.floor(Math.log10(m))); return Math.ceil(m / step * 1.1) * step; })();
+    const y = (v) => Y0 - (Y0 - Y1) * v / top;
+    const bar = d.kind === "bar";
+    const slot = (X1 - X0) / pts.length;
+    const x = (i) => bar ? X0 + slot * (i + 0.5) : X0 + (X1 - X0) * (pts.length === 1 ? 0.5 : i / (pts.length - 1));
+    const add = (parent, tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; parent.appendChild(e); return e; };
+    const fmt = (v) => unit + (Number.isInteger(v) ? v.toLocaleString("en-US") : v.toFixed(1));
+    const grid = document.getElementById("{{sid}}-grid"), marks = document.getElementById("{{sid}}-marks");
+    for (let k = 0; k <= 4; k++) {
+      const v = top * k / 4, yy = y(v);
+      add(grid, "line", { x1: X0 - 20, x2: X1 + 20, y1: yy, y2: yy, stroke: "rgba(255,255,255," + (k ? 0.09 : 0.3) + ")", "stroke-width": 2 });
+      add(grid, "text", { x: X0 - 36, y: yy + 8, "text-anchor": "end" }, fmt(v));
+    }
+    pts.forEach((p, i) => add(grid, "text", { x: x(i), y: Y0 + 48, "text-anchor": "middle" }, p.label));
+    const last = pts.length - 1, call = document.getElementById("{{sid}}-call");
+    call.textContent = fmt(pts[last].value);
+    if (bar) {
+      const bw = Math.min(150, slot * 0.56);
+      pts.forEach((p, i) => {
+        const r = add(marks, "rect", { x: x(i) - bw / 2, y: y(p.value), width: bw, height: Y0 - y(p.value), rx: 8, class: "bar",
+          style: "fill: " + (i === last ? "var(--accent2)" : "var(--accent)") });
+        add(marks, "text", { x: x(i), y: y(p.value) - 18, "text-anchor": "middle", class: "v" }, fmt(p.value));
+        tl.fromTo(r, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.7, ease: "power3.out" }, 0.6 + i * 0.18);
+      });
+      tl.fromTo("#{{sid}}-marks text", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.18 }, 1.0);
+      gsap.set(call, { left: x(last), top: y(pts[last].value) - 150, xPercent: -50 });
+    } else {
+      const line = pts.map((p, i) => (i ? "L" : "M") + x(i) + " " + y(p.value)).join(" ");
+      document.getElementById("{{sid}}-line").setAttribute("d", line);
+      document.getElementById("{{sid}}-area").setAttribute("d", line + " L" + x(last) + " " + Y0 + " L" + x(0) + " " + Y0 + " Z");
+      const path = document.getElementById("{{sid}}-line");
+      let len = 0;                                   // polyline length, measured from the points themselves
+      for (let i = 1; i < pts.length; i++) len += Math.hypot(x(i) - x(i - 1), y(pts[i].value) - y(pts[i - 1].value));
+      tl.fromTo(path, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.6);   // a round cap shows even at zero length
+      tl.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.6);
+      tl.fromTo("#{{sid}}-area", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.6);
+      pts.forEach((p, i) => {
+        const c = add(marks, "circle", { cx: x(i), cy: y(p.value), r: 11, style: "fill: var(--bg); stroke: var(--accent); stroke-width: 6" });
+        tl.fromTo(c, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.6 + 1.6 * i / Math.max(1, last));
+      });
+      gsap.set(call, { left: x(last), top: y(pts[last].value) - 120, xPercent: -50 });
+    }
+    tl.fromTo("#{{sid}}-title, #{{sid}}-note", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.1 }, 0);
+    tl.fromTo("#{{sid}}-grid", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.2);
+    tl.fromTo("#{{sid}}-stamp", { opacity: 0, scale: 1.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.out" }, 0.5);
+    tl.fromTo(call, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 2.3);
+    tl.to("#{{sid}}-stage", { opacity: 0, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

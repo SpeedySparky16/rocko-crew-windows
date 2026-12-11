@@ -1,0 +1,5 @@
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .glass { position: absolute; background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+    .chip { display: inline-block; padding: 10px 22px; border-radius: 999px; border: 2px solid var(--accent); font-family: "ec-body", sans-serif;
+      font-weight: 600; font-size: 28px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }

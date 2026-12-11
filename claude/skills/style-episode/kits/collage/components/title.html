@@ -1,0 +1,73 @@
+<template>
+  <!-- collage / title: kraft sheet sized to its content and on screen from frame 0 (thumbnail), kicker on a taped strip, title words stuck on as coloured
+       cut-out labels that settle into place, a scribbled underline. Fields: title, kicker -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-sheet { left: 150px; top: 160px; width: 1620px; }
+    #{{sid}}-sheet > .face { background: var(--kraft); }
+    #{{sid}}-body { position: relative; padding: 70px 80px 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 34px; }
+    #{{sid}}-kick { position: relative; }
+    #{{sid}}-kick .strip { padding: 8px 34px 12px; background: var(--paper); font-family: "ec-hand", cursive; font-weight: 700;
+      font-size: 60px; line-height: 1; color: var(--ink); white-space: nowrap; }
+    #{{sid}}-kick .tape { left: -104px; top: 14px; width: 130px; }
+    #{{sid}}-words { display: flex; flex-wrap: wrap; gap: 22px 20px; width: 100%; }
+    #{{sid}}-ul { position: absolute; left: 0; top: 0; overflow: visible; }
+    #{{sid}}-dot { width: 220px; height: 220px; }
+    #{{sid}}-dot .face { background: var(--yellow); border-radius: 50%; }
+    #{{sid}}-star { width: 150px; height: 150px; }
+    #{{sid}}-star .face { background: var(--red);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-dot" class="cut"><div class="face"></div></div>
+      <div id="{{sid}}-sheet" class="cut">
+        <div class="face torn" data-amp="1.2"></div>
+        <div id="{{sid}}-body">
+          {{#kicker}}<div id="{{sid}}-kick"><div class="strip torn" data-amp="3">{{kicker}}</div><div class="tape"></div></div>{{/kicker}}
+          <div id="{{sid}}-words">{{#title_words}}<span class="label w">{{w}}</span>{{/title_words}}</div>
+        </div>
+        <svg id="{{sid}}-ul" width="1620" height="40" data-layout-ignore>
+          <path id="{{sid}}-ulp" pathLength="1" fill="none" stroke-width="9" stroke-linecap="round" style="stroke: var(--red)" />
+        </svg>
+      </div>
+      <div id="{{sid}}-star" class="cut"><div class="face"></div></div>
+    </div>
+  </div>
+  <script>
+{{{kitjs}}}
+    const tl = gsap.timeline({ paused: true });
+    const root = document.querySelector('[data-composition-id="{{sid}}"]');
+    ecTear(root, {{index}} * 7);
+    const words = root.querySelectorAll("#{{sid}}-words .w"), colours = ["on-ink", "on-red", "on-blue", "on-yellow"];
+    words.forEach((w, k) => w.classList.add(colours[k % colours.length]));
+    // Lay out once: centre the sheet, run the underline under the last line as wide as the widest line, park the shapes.
+    const sheet = document.getElementById("{{sid}}-sheet"), h = sheet.offsetHeight, top = Math.round((1080 - h) / 2);
+    sheet.style.top = top + "px";
+    let right = 0, bottom = 0;
+    words.forEach((w) => { right = Math.max(right, w.offsetLeft + w.offsetWidth); bottom = Math.max(bottom, w.offsetTop + w.offsetHeight); });
+    const x0 = 80, x1 = right, y = bottom + 20;           // word offsets are relative to the body, which starts at the sheet's corner
+    const ul = document.getElementById("{{sid}}-ul");
+    ul.style.top = y + "px";
+    document.getElementById("{{sid}}-ulp").setAttribute("d", "M " + x0 + " 20 C " + (x0 + (x1 - x0) * 0.3) + " 6, " + (x0 + (x1 - x0) * 0.7) + " 32, " + x1 + " 16");
+    Object.assign(document.getElementById("{{sid}}-dot").style, { left: "1560px", top: (top - 70) + "px" });
+    Object.assign(document.getElementById("{{sid}}-star").style, { left: "60px", top: (top + h - 40) + "px" });
+    tl.fromTo("#{{sid}}-sheet", { opacity: 1, scale: 1.04, rotation: -3.5 }, { opacity: 1, scale: 1, rotation: -1.4, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#{{sid}}-dot", { opacity: 1, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 0.15);
+    tl.fromTo("#{{sid}}-star", { opacity: 0, scale: 0.4, rotation: -40 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.5, ease: "back.out(2)" }, 0.25);
+    tl.fromTo("#{{sid}}-kick", { opacity: 1, x: -30, rotation: -6 }, { opacity: 1, x: 0, rotation: -2, duration: 0.45, ease: "power3.out" }, 0);
+    words.forEach((w, k) => {
+      const tilt = ecTilt({{index}}, k, 2.6);
+      tl.fromTo(w, { scale: 1.18, rotation: tilt * 3 }, { scale: 1, rotation: tilt, duration: 0.4, ease: "back.out(2.2)" }, 0.1 + k * 0.08);
+    });
+    const tu = 0.3 + words.length * 0.08;
+    tl.fromTo("#{{sid}}-ulp", { opacity: 0 }, { opacity: 1, duration: 0.05 }, tu);     // hidden until it draws: a round cap shows even at zero length
+    tl.fromTo("#{{sid}}-ulp", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, tu);
+    tl.fromTo("#{{sid}}-dot", { y: 0 }, { y: 26, duration: {{dur}}, ease: "none" }, 0);
+    tl.to("#{{sid}}-stage", { opacity: 0, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

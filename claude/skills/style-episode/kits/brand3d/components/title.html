@@ -1,0 +1,34 @@
+<template>
+  <!-- brand3d / title: product name and tagline on the left (readable from frame 0), the 3D hero sits right.
+       Fields: title, tagline, kicker -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-box { position: absolute; left: 170px; top: 0; width: 820px; height: 1080px; display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start; gap: 30px; }
+    #{{sid}}-name { font-family: "ec-display", sans-serif; font-weight: 700; font-size: 150px; line-height: 0.98; letter-spacing: -3px; color: var(--ink); }
+    #{{sid}}-bar { width: 160px; height: 10px; border-radius: 5px; background: var(--accent); transform-origin: 0 50%; }
+    #{{sid}}-tag { font-family: "ec-body", sans-serif; font-weight: 400; font-size: 44px; line-height: 1.25; color: var(--muted); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-box">
+        {{#kicker}}<div id="{{sid}}-kick" class="chip">{{kicker}}</div>{{/kicker}}
+        <div id="{{sid}}-name">{{title}}</div>
+        <div id="{{sid}}-bar"></div>
+        {{#tagline}}<div id="{{sid}}-tag">{{tagline}}</div>{{/tagline}}
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#{{sid}}-name", { y: 26, scale: 0.97 }, { y: 0, scale: 1, duration: 1.0, ease: "power3.out" }, 0);
+    tl.fromTo("#{{sid}}-bar", { scaleX: 0.1 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 0.3);
+    tl.fromTo("#{{sid}}-tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+    tl.fromTo("#{{sid}}-kick", { opacity: 0.4 }, { opacity: 1, duration: 0.5 }, 0);
+    tl.to("#{{sid}}-box", { opacity: 0, x: -40, duration: 0.4, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

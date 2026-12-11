@@ -1,0 +1,61 @@
+<template>
+  <!-- collage / diagram: cards pinned in a zig-zag and joined by red string that arcs above them, one after another.
+       Fields: title, nodes[{label, note}] (2 to 5) -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-title { position: absolute; left: 150px; top: 80px; }
+    #{{sid}}-title .label { font-size: 84px; }
+    .{{sid}}-card { width: 340px; height: 250px; }
+    .{{sid}}-card .face { background: var(--paper); padding: 46px 30px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .{{sid}}-card .lab { font-family: "ec-display", sans-serif; font-size: 46px; line-height: 1.02; text-transform: uppercase; color: var(--ink); }
+    .{{sid}}-card .nt { font-family: "ec-hand", cursive; font-weight: 700; font-size: 42px; line-height: 1.0; color: var(--muted); }
+    .{{sid}}-card .no { position: absolute; right: 32px; top: 14px; font-family: "ec-hand", cursive; font-weight: 700; font-size: 52px; color: var(--red); }
+    #{{sid}}-strings { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .{{sid}}-pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff8a73, var(--red) 55%, #7a1c10); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-title"><span class="label on-ink">{{title}}</span></div>
+      <svg id="{{sid}}-strings" viewBox="0 0 1920 1080" data-layout-ignore></svg>
+      {{#nodes}}<div class="cut {{sid}}-card"><div class="face torn" data-amp="2"><div class="no">{{i}}</div><div class="lab">{{label}}</div><div class="nt">{{note}}</div></div></div>{{/nodes}}
+      {{#nodes}}<div class="{{sid}}-pin"></div>{{/nodes}}
+    </div>
+  </div>
+  <script>
+{{{kitjs}}}
+    const tl = gsap.timeline({ paused: true });
+    const root = document.querySelector('[data-composition-id="{{sid}}"]');
+    ecTear(root, {{index}} * 7);
+    const cards = root.querySelectorAll(".{{sid}}-card"), pins = root.querySelectorAll(".{{sid}}-pin"), n = cards.length;
+    const svg = document.getElementById("{{sid}}-strings"), NS = "http://www.w3.org/2000/svg";
+    const cx = (k) => n === 1 ? 960 : 330 + 1260 * k / (n - 1), cy = (k) => (k % 2 ? 690 : 430);
+    cards.forEach((c, k) => { c.style.left = (cx(k) - 170) + "px"; c.style.top = (cy(k) - 125) + "px"; });
+    pins.forEach((p, k) => { p.style.left = cx(k) + "px"; p.style.top = (cy(k) - 121) + "px"; });   // pin on the top edge
+    const step = Math.min(0.75, Math.max(0.45, ({{dur}} - 2.2) / Math.max(1, n)));
+    tl.fromTo("#{{sid}}-title", { opacity: 0, x: -60, rotation: -4 }, { opacity: 1, x: 0, rotation: -1.5, duration: 0.45, ease: "power3.out" }, 0);
+    cards.forEach((c, k) => {
+      const t = 0.4 + k * step, tilt = ecTilt({{index}}, k, 3.5);
+      tl.fromTo(c, { opacity: 0, y: -70, rotation: tilt * 3 }, { opacity: 1, y: 0, rotation: tilt, duration: 0.4, ease: "back.out(1.6)" }, t);
+      tl.fromTo(pins[k], { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, t + 0.3);
+      if (k < n - 1) {
+        const x0 = cx(k), y0 = cy(k) - 121, x1 = cx(k + 1), y1 = cy(k + 1) - 121;
+        const s = document.createElementNS(NS, "path");
+        s.setAttribute("d", "M " + x0 + " " + y0 + " Q " + (x0 + x1) / 2 + " " + (Math.min(y0, y1) - 130) + " " + x1 + " " + y1);
+        s.setAttribute("pathLength", "1");
+        s.setAttribute("fill", "none");
+        s.setAttribute("stroke-width", "5");
+        s.setAttribute("stroke-linecap", "round");
+        s.style.stroke = "var(--red)";
+        svg.appendChild(s);
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.05 }, t + 0.45);
+        tl.fromTo(s, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0, duration: step * 0.9, ease: "power1.inOut" }, t + 0.45);
+      }
+    });
+    tl.to("#{{sid}}-stage", { opacity: 0, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

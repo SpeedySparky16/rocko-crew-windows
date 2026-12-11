@@ -1,0 +1,20 @@
+{
+ "title": "Why Bread Dough Rises",
+ "kit": "science",
+ "example": true,
+ "note": "Sample episode for the kit. Simplified kitchen science; the notes and sources are invented examples.",
+ "beats": [
+  {"type": "title", "say": "Why does bread dough rise?", "title": "Why Bread Dough Rises", "kicker": "Kitchen science · example episode"},
+  {"type": "beat", "say": "Tiny yeast cells are doing the work.", "text": "Tiny living yeast cells do all the work.", "highlight": "living yeast cells",
+   "term": {"word": "Yeast", "meaning": "A single-celled fungus that feeds on sugar."}},
+  {"type": "diagram", "say": "They eat sugar, make gas, and the dough traps it.", "title": "From sugar to a puffy loaf", "kind": "steps",
+   "steps": [{"label": "Yeast eats", "detail": "sugar in the flour"}, {"label": "Gas forms", "detail": "carbon dioxide bubbles"},
+             {"label": "Gluten traps", "detail": "a stretchy net holds them"}, {"label": "Dough rises", "detail": "the loaf puffs up"}]},
+  {"type": "source", "say": "Example notes only.", "heading": "Where this comes from",
+   "sources": [{"label": "Home baking notebook (invented)", "detail": "Example reference made up for this sample"},
+               {"label": "Kitchen chemistry handout (invented)", "detail": "Example citation only"}],
+   "note": "EXAMPLE SOURCES · INVENTED FOR THIS SAMPLE"},
+  {"type": "end", "say": "Give it time to rise.", "line": "Warm, patient dough rises best.", "cta": "Next: why bread goes stale",
+   "disclaimer": "Example episode. Simplified science, invented sources."}
+ ]
+}

@@ -1,0 +1,35 @@
+<template>
+  <!-- crime3d / end: the open question or closing line, a call to action, small print; brand logo when a brand is
+       given. Fields: line, cta, disclaimer -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-box { position: absolute; left: 160px; top: 0; width: 980px; height: 1080px; display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start; gap: 34px; }
+    #{{sid}}-line { font-family: "ec-display", sans-serif; font-weight: 700; font-size: 104px; line-height: 1; text-transform: uppercase; color: var(--ink); }
+    #{{sid}}-cta { font-size: 32px; color: var(--accent); }
+    #{{sid}}-small { position: absolute; left: 160px; top: 960px; font-family: "ec-body", sans-serif; font-size: 28px; color: var(--muted); }
+    #{{sid}}-logo { position: absolute; right: 160px; top: 860px; height: 130px; width: auto; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div class="vignette"></div>
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-box">
+        <div id="{{sid}}-line">{{line}}</div>
+        {{#cta}}<div id="{{sid}}-cta" class="mono">{{cta}}</div>{{/cta}}
+      </div>
+      <div id="{{sid}}-small">{{disclaimer}}</div>
+      {{#logo}}<img id="{{sid}}-logo" src="{{logo}}" alt="" />{{/logo}}
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#{{sid}}-line", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+    tl.fromTo("#{{sid}}-cta", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.5);
+    tl.fromTo("#{{sid}}-small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
+    if (document.getElementById("{{sid}}-logo")) tl.fromTo("#{{sid}}-logo", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

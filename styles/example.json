@@ -1,0 +1,15 @@
+{
+ "name": "example",
+ "note": "Copy this to <your-brand>.json and fill it in. Colours are hex; fonts must be ones you may use.",
+ "colors": {
+  "primary": "#1F6FEB",
+  "accent": "#F5A623",
+  "text": "#FFFFFF",
+  "dark": "#101418"
+ },
+ "fonts": {
+  "title": "Inter",
+  "body": "Inter"
+ },
+ "loudness_lufs": -14
+}

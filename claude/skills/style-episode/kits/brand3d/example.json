@@ -1,0 +1,21 @@
+{
+ "title": "Meet the Glow Mug",
+ "kit": "brand3d",
+ "example": true,
+ "note": "Sample episode for the kit. The Glow Mug is an invented product; every claim and spec is made up.",
+ "beats": [
+  {"type": "title", "say": "Meet the Glow Mug.", "title": "Glow Mug", "tagline": "Keeps cocoa warm and lights the desk.",
+   "kicker": "Example product · invented"},
+  {"type": "beat", "say": "A soft glowing band shows when it is ready.", "text": "A soft band of light tells you when it is just right to sip.",
+   "highlight": "just right to sip"},
+  {"type": "features", "say": "Three things make it different.", "title": "Three things that make it different",
+   "features": [{"name": "Glow band", "detail": "amber when warm, off when cool"}, {"name": "Stays warm", "detail": "an example claim for this demo"},
+                {"name": "Easy clean", "detail": "the band lifts out (invented)"}]},
+  {"type": "source", "say": "Every spec here is made up.", "heading": "The fine print",
+   "sources": [{"label": "Product specs", "detail": "Invented for this sample; not a real product"},
+               {"label": "Claims", "detail": "Example wording only, not tested"}],
+   "note": "Example product · invented"},
+  {"type": "end", "say": "Light up your next cocoa.", "line": "Light up your next cocoa.", "cta": "Example call to action",
+   "disclaimer": "Example episode. Invented product and claims."}
+ ]
+}

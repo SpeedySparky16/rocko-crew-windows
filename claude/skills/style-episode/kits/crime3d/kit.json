@@ -1,0 +1,17 @@
+{
+ "name": "crime3d",
+ "label": "3D true-crime reconstruction: a night diorama of the scene (three.js), evidence markers, a route that draws on, case-file type",
+ "fonts": [
+  {"alias": "ec-display", "file": "PTSansNarrow-Bold.ttf", "weight": 700},
+  {"alias": "ec-body", "file": "Lato-Regular.ttf", "weight": 400},
+  {"alias": "ec-body", "file": "Lato-Bold.ttf", "weight": 700},
+  {"alias": "ec-mono", "file": "ChivoMono-VariableFont_wght.ttf", "weight": "100 900"}
+ ],
+ "palette": {"bg": "#06080c", "ground": "#18211d", "lawn": "#1f2c24", "ink": "#eef1f4", "muted": "#9aa5b2", "accent": "#ffcc33",
+             "accent2": "#e5484d", "moon": "#8fb3ff", "glass": "rgba(7, 9, 13, 0.84)"},
+ "brand_roles": ["accent", "accent2"],
+ "logo_on": "dark",
+ "min": {"title": 3.4, "beat": 3.4, "map": 5.0, "source": 3.0, "end": 3.0},
+ "three": true,
+ "three_addons": ["environments/RoomEnvironment.js", "geometries/RoundedBoxGeometry.js"]
+}

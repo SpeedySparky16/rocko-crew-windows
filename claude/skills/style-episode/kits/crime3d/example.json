@@ -1,0 +1,21 @@
+{
+ "title": "The Case of the Missing Garden Gnome",
+ "kit": "crime3d",
+ "example": true,
+ "note": "Sample episode for the kit. An invented, harmless case: no real people, places or events.",
+ "beats": [
+  {"type": "title", "say": "One night, the garden gnome vanished.", "title": "The Missing Garden Gnome",
+   "kicker": "Case file · example · invented", "dateline": "An invented night in spring"},
+  {"type": "beat", "say": "By morning only the empty stand was left.", "text": "By morning, only the empty stand was left.",
+   "highlight": "empty stand", "label": "Scene note 1", "focus": "pedestal"},
+  {"type": "map", "say": "Here is how the night went.", "title": "The night, step by step",
+   "points": [{"time": "21:40", "note": "Gate found open", "at": "gate"}, {"time": "22:15", "note": "Footprints on the path", "at": "path"},
+              {"time": "23:05", "note": "Stand found empty", "at": "pedestal"}, {"time": "06:30", "note": "Gnome found in the shed", "at": "shed"}]},
+  {"type": "source", "say": "Every detail here is invented.", "heading": "Case sources",
+   "sources": [{"label": "Neighbour's notes (invented)", "detail": "Made up for this sample"},
+               {"label": "Garden photos (invented)", "detail": "Example reference only"}],
+   "note": "Invented case for a demo"},
+  {"type": "end", "say": "Who moved the gnome?", "line": "Who moved the gnome?", "cta": "Example call to action",
+   "disclaimer": "Example episode. Invented case, no real people or events."}
+ ]
+}

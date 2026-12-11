@@ -1,0 +1,32 @@
+<template>
+  <!-- brand3d / beat: one statement on a glass panel at the left, highlighted phrase in the accent colour; the camera
+       moves in on the product at the right. Fields: text, highlight, kicker -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-panel { left: 150px; top: 300px; width: 800px; padding: 60px 64px; display: flex; flex-direction: column; gap: 24px; }
+    #{{sid}}-num { font-family: "ec-body", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 3px; color: var(--muted); }
+    #{{sid}}-text { font-family: "ec-display", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.12; color: var(--ink); }
+    #{{sid}}-text .hl { color: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-panel" class="glass">
+        <div id="{{sid}}-num">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}{{index}} / {{total}}{{/kicker}}</div>
+        <div id="{{sid}}-text">{{{text_html}}}</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const panel = document.getElementById("{{sid}}-panel");
+    panel.style.top = Math.round((1080 - panel.offsetHeight) / 2) + "px";
+    tl.fromTo("#{{sid}}-panel", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#{{sid}}-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+    tl.fromTo("#{{sid}}-text", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.45);
+    tl.to("#{{sid}}-panel", { opacity: 0, x: -40, duration: 0.4, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

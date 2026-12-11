@@ -1,0 +1,39 @@
+<template>
+  <!-- science / end: closing line, call-to-action pill, small print, bubbles; brand logo when a brand is given.
+       Fields: line, cta, disclaimer -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-bubs { position: absolute; inset: 0; }
+    #{{sid}}-bubs .bub { opacity: 0.3; }
+    #{{sid}}-box { position: absolute; left: 200px; top: 0; width: 1300px; height: 1080px; display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start; gap: 44px; }
+    #{{sid}}-line { font-family: "ec-display", sans-serif; font-weight: 700; font-size: 100px; line-height: 1.05; color: var(--ink); }
+    #{{sid}}-cta { background: var(--blue); color: #fff; font-size: 36px; }
+    #{{sid}}-small { position: absolute; left: 200px; top: 960px; font-family: "ec-body", sans-serif; font-size: 28px; color: var(--muted); }
+    #{{sid}}-logo { position: absolute; right: 180px; top: 800px; height: 150px; width: auto; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-bubs" data-layout-ignore></div>
+      <div id="{{sid}}-box">
+        <div id="{{sid}}-line">{{line}}</div>
+        {{#cta}}<div id="{{sid}}-cta" class="pill">{{cta}}</div>{{/cta}}
+      </div>
+      <div id="{{sid}}-small">{{disclaimer}}</div>
+      {{#logo}}<img id="{{sid}}-logo" src="{{logo}}" alt="" />{{/logo}}
+    </div>
+  </div>
+  <script>
+{{{kitjs}}}
+    const tl = gsap.timeline({ paused: true });
+    ecBubbles(tl, document.getElementById("{{sid}}-bubs"), {{index}} + 3, 7, {{dur}}, ["blue", "teal", "orange", "pink"]);
+    tl.fromTo("#{{sid}}-line", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 0);
+    tl.fromTo("#{{sid}}-cta", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, 0.45);
+    tl.fromTo("#{{sid}}-small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
+    if (document.getElementById("{{sid}}-logo")) tl.fromTo("#{{sid}}-logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.7);
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

@@ -1,0 +1,33 @@
+<template>
+  <!-- brand3d / source: fine print on a glass card at the right (claims, specs, where facts come from); the product sits
+       left. Fields: heading, sources[{label, detail}], note -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-card { left: 1000px; top: 230px; width: 760px; padding: 56px 60px; display: flex; flex-direction: column; gap: 30px; }
+    #{{sid}}-head { font-family: "ec-display", sans-serif; font-weight: 700; font-size: 56px; line-height: 1; color: var(--ink); }
+    .{{sid}}-src .l { font-family: "ec-body", sans-serif; font-weight: 600; font-size: 34px; line-height: 1.2; color: var(--ink); }
+    .{{sid}}-src .d { font-family: "ec-body", sans-serif; font-weight: 400; font-size: 28px; line-height: 1.3; color: var(--muted); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-card" class="glass">
+        <div id="{{sid}}-head">{{heading}}</div>
+        {{#sources}}<div class="{{sid}}-src"><div class="l">{{label}}</div><div class="d">{{detail}}</div></div>{{/sources}}
+        {{#note}}<div id="{{sid}}-note" class="chip">{{note}}</div>{{/note}}
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const card = document.getElementById("{{sid}}-card");
+    card.style.top = Math.round((1080 - card.offsetHeight) / 2) + "px";
+    tl.fromTo("#{{sid}}-card", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+    tl.fromTo(".{{sid}}-src", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.2 }, 0.4);
+    tl.fromTo("#{{sid}}-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+    tl.to("#{{sid}}-card", { opacity: 0, x: 40, duration: 0.4, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

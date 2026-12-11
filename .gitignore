@@ -1,0 +1,16 @@
+/config.json
+/.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env*
+/outputs/
+/test_outputs/
+/bin/
+/crew
+/crew.cmd
+/addons/env.sh
+/legal/records/*/*
+!/legal/records/*/.gitkeep
+.DS_Store
+._*

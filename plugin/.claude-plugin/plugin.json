@@ -1,0 +1,6 @@
+{
+  "name": "rocko-team",
+  "version": "0.2.0",
+  "description": "Rocko and his agent team (Pip, Dot, Mack, Sage, Ivy, Tess, Knox, Ada): cheap models gather context and pick each member's model, stronger ones do the work that needs them.",
+  "license": "MIT"
+}

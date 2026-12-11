@@ -1,0 +1,25 @@
+{
+ "title": "The Lemonade Stand Ledger",
+ "kit": "finance",
+ "example": true,
+ "note": "Sample episode for the kit. Every number and source here is invented.",
+ "beats": [
+  {"type": "title", "say": "Meet the lemonade stand ledger.", "title": "The Lemonade Stand Ledger",
+   "kicker": "Money basics · example episode",
+   "tickers": [{"sym": "LEMONS", "chg": "4.0%", "dir": "up"}, {"sym": "CUPS", "chg": "1.2%", "dir": "down"},
+               {"sym": "SUGAR", "chg": "0.8%", "dir": "up"}, {"sym": "ICE", "chg": "2.1%", "dir": "up"}]},
+  {"type": "beat", "say": "Five weekends turned twelve dollars into thirty four.",
+   "text": "Five weekends turned a $12 start into $34 of sales.", "highlight": "$34 of sales",
+   "stat": {"label": "Week 5 sales", "value": 34, "prefix": "$", "decimals": 0, "change": "+183% vs week 1", "dir": "up"}},
+  {"type": "chart", "say": "Sales climbed almost every week.", "title": "Weekly sales",
+   "note": "Dollars per weekend at one lemonade stand", "unit": "$", "kind": "line",
+   "points": [{"label": "Wk 1", "value": 12}, {"label": "Wk 2", "value": 18}, {"label": "Wk 3", "value": 15},
+              {"label": "Wk 4", "value": 27}, {"label": "Wk 5", "value": 34}]},
+  {"type": "source", "say": "Example numbers, invented.", "heading": "Data notes",
+   "sources": [{"label": "Stand notebook, weeks 1 to 5", "detail": "Invented sample ledger made for this demo"},
+               {"label": "Price list", "detail": "50 cents a cup (example)"}],
+   "note": "EXAMPLE SOURCES · INVENTED FOR THIS SAMPLE"},
+  {"type": "end", "say": "Track every cup.", "line": "Track every cup. The trend tells the story.",
+   "cta": "Next time: pricing a cup", "disclaimer": "Example only. Invented numbers, not financial advice."}
+ ]
+}

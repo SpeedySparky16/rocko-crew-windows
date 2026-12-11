@@ -1,0 +1,60 @@
+<template>
+  <!-- finance / title: kicker, headline rising word by word, amber underline, ticker tape. Fields: title, kicker, tickers[{sym, chg, dir}] -->
+  <style>
+{{{fontface}}}
+    #root { position: absolute; inset: 0; overflow: hidden; {{{palette}}} background: var(--bg);
+      background-image: radial-gradient(1200px 700px at 15% 20%, rgba(54, 211, 153, 0.10), transparent 60%),
+        linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: auto, 80px 80px, 80px 80px; }
+    #{{sid}}-bgline { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.22; }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-kicker { position: absolute; left: 192px; top: 318px; display: flex; align-items: center; gap: 18px;
+      font-family: "ec-mono", monospace; font-weight: 600; font-size: 30px; letter-spacing: 6px; text-transform: uppercase; color: var(--accent2); }
+    #{{sid}}-kicker i { display: block; width: 14px; height: 14px; background: var(--accent2); }
+    #{{sid}}-head { position: absolute; left: 192px; top: 370px; width: 1340px; font-family: "ec-display", sans-serif; font-weight: 800;
+      font-size: 112px; line-height: 1.04; color: var(--ink); letter-spacing: -1px; }
+    #{{sid}}-head .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; margin-bottom: -6px; }
+    #{{sid}}-head .w span { display: inline-block; }
+    #{{sid}}-bar { position: absolute; left: 192px; top: 640px; width: 420px; height: 10px; background: var(--accent2); transform-origin: 0 50%; }
+    #{{sid}}-tape { position: absolute; left: 0; right: 0; top: 920px; height: 76px; background: var(--panel); border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+    #{{sid}}-tape-row { position: absolute; left: 0; top: 0; height: 76px; display: flex; align-items: center; gap: 64px; padding-left: 64px;
+      white-space: nowrap; font-family: "ec-mono", monospace; font-weight: 500; font-size: 28px; color: var(--ink); }
+    #{{sid}}-tape-row .t { display: flex; align-items: center; gap: 14px; }
+    #{{sid}}-tape-row .up { color: var(--up); }
+    #{{sid}}-tape-row .down { color: var(--down); }
+    #{{sid}}-tape-row .t > span { display: flex; align-items: center; gap: 10px; }
+    #{{sid}}-tape-row svg { width: 18px; height: 14px; }
+    #{{sid}}-tape-row .up .pd, #{{sid}}-tape-row .down .pu { display: none; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <svg id="{{sid}}-bgline" viewBox="0 0 1920 1080" data-layout-ignore>
+      <path id="{{sid}}-bgpath" d="M0 900 L240 820 L420 860 L640 700 L860 740 L1080 560 L1300 610 L1520 420 L1740 460 L1920 300"
+        fill="none" stroke-width="6" stroke-linejoin="round" style="stroke: var(--accent)" />
+    </svg>
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-kicker"><i></i><span>{{kicker}}</span></div>
+      <div id="{{sid}}-head">{{#title_words}}<span class="w"><span>{{w}}</span></span> {{/title_words}}</div>
+      <div id="{{sid}}-bar"></div>
+    </div>
+    <div id="{{sid}}-tape" data-layout-allow-overflow>
+      <div id="{{sid}}-tape-row">
+        {{#tickers}}<span class="t"><b>{{sym}}</b><span class="{{dir}}"><svg viewBox="0 0 18 14"><path class="pu" d="M9 0 L18 14 L0 14 Z" fill="currentColor"/><path class="pd" d="M0 0 L18 0 L9 14 Z" fill="currentColor"/></svg>{{chg}}</span></span>{{/tickers}}
+        {{#tickers}}<span class="t"><b>{{sym}}</b><span class="{{dir}}"><svg viewBox="0 0 18 14"><path class="pu" d="M9 0 L18 14 L0 14 Z" fill="currentColor"/><path class="pd" d="M0 0 L18 0 L9 14 Z" fill="currentColor"/></svg>{{chg}}</span></span>{{/tickers}}
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const bg = document.getElementById("{{sid}}-bgpath");
+    const len = bg.getTotalLength();
+    tl.fromTo(bg, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: {{dur}}, ease: "none" }, 0);
+    tl.fromTo("#{{sid}}-kicker", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#{{sid}}-head .w span", { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "power4.out", stagger: 0.08 }, 0.25);
+    tl.fromTo("#{{sid}}-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 0.7);
+    tl.fromTo("#{{sid}}-tape-row", { x: 0 }, { x: -320, duration: {{dur}}, ease: "none" }, 0);
+    tl.fromTo("#{{sid}}-tape", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.4);
+    tl.to("#{{sid}}-stage", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

@@ -1,0 +1,16 @@
+{
+ "name": "finance",
+ "label": "Finance explainer: dark ledger grid, mono numbers, line and bar charts, count-up stat cards",
+ "fonts": [
+  {"alias": "ec-display", "file": "Montserrat-ExtraBold.ttf", "weight": 800},
+  {"alias": "ec-body", "file": "Lato-Regular.ttf", "weight": 400},
+  {"alias": "ec-body", "file": "Lato-Bold.ttf", "weight": 700},
+  {"alias": "ec-mono", "file": "ChivoMono-VariableFont_wght.ttf", "weight": "100 900"}
+ ],
+ "palette": {"bg": "#0b1220", "panel": "#131f35", "ink": "#eef2f7", "muted": "#8a97ad", "grid": "rgba(255,255,255,0.06)",
+             "accent": "#36d399", "accent2": "#ffc145", "up": "#36d399", "down": "#ff6b6b"},
+ "brand_roles": ["accent", "accent2"],
+ "logo_on": "dark",
+ "min": {"title": 3.2, "beat": 3.8, "chart": 5.0, "source": 3.0, "end": 3.0},
+ "three": false
+}

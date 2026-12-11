@@ -1,0 +1,32 @@
+<template>
+  <!-- crime3d / beat: a case-note caption at the lower left while the camera moves to the spot named in "focus"
+       (gate, path, pedestal, shed, hedge, pond). Fields: text, highlight, label, focus -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-panel { left: 140px; top: 640px; width: 940px; padding: 36px 44px 40px; display: flex; flex-direction: column; gap: 16px; }
+    #{{sid}}-lab { font-size: 28px; color: var(--accent); }
+    #{{sid}}-text { font-family: "ec-body", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.16; color: var(--ink); }
+    #{{sid}}-text .hl { color: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div class="vignette"></div>
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-panel" class="glass">
+        <div id="{{sid}}-lab" class="mono">{{#label}}{{label}}{{/label}}{{^label}}Note {{index}} of {{total}}{{/label}}</div>
+        <div id="{{sid}}-text">{{{text_html}}}</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const panel = document.getElementById("{{sid}}-panel");
+    panel.style.top = (960 - panel.offsetHeight) + "px";            // bottom edge at 960 whatever the length
+    tl.fromTo("#{{sid}}-panel", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#{{sid}}-text", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.45);
+    tl.to("#{{sid}}-panel", { opacity: 0, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

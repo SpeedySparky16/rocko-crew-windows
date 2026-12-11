@@ -1,0 +1,10 @@
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: var(--bg);
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(1400px 900px at 30% 20%, rgba(255, 255, 255, 0.35), transparent 70%); }
+    .cut { position: absolute; filter: drop-shadow(0 10px 14px rgba(40, 28, 10, 0.28)); }
+    .cut > .face { position: absolute; inset: 0; }
+    .tape { position: absolute; width: 170px; height: 46px; background: var(--tape); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+    .label { display: inline-block; padding: 6px 26px 10px; font-family: "ec-display", sans-serif; font-size: 120px; line-height: 1.02;
+      text-transform: uppercase; color: var(--paper); }
+    .on-red { background: var(--red); } .on-blue { background: var(--blue); } .on-ink { background: var(--ink); }
+    .on-yellow { background: var(--yellow); color: var(--ink); }

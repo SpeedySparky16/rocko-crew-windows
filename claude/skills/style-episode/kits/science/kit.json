@@ -1,0 +1,15 @@
+{
+ "name": "science",
+ "label": "Animated science explainer: bright light lab look, rounded type, floating bubbles, numbered steps or a cycle",
+ "fonts": [
+  {"alias": "ec-display", "file": "Fredoka-Bold.ttf", "weight": 700},
+  {"alias": "ec-body", "file": "Lato-Regular.ttf", "weight": 400},
+  {"alias": "ec-body", "file": "Lato-Bold.ttf", "weight": 700}
+ ],
+ "palette": {"bg": "#f3f6fb", "panel": "#ffffff", "ink": "#1c2541", "muted": "#56627e", "line": "#d6deea",
+             "blue": "#2f6fe4", "teal": "#12b5a5", "orange": "#ff8c42", "pink": "#ef476f", "yellow": "#ffd166"},
+ "brand_roles": ["blue", "teal", "orange"],
+ "logo_on": "light",
+ "min": {"title": 3.4, "beat": 3.8, "diagram": 6.0, "source": 3.4, "end": 3.0},
+ "three": false
+}

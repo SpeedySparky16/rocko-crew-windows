@@ -1,0 +1,16 @@
+{
+ "name": "collage",
+ "label": "Collage explainer: paper texture, torn cut-outs, tape, marker highlights, pinned cards joined by string",
+ "fonts": [
+  {"alias": "ec-display", "file": "Anton-Regular.ttf", "weight": 400},
+  {"alias": "ec-body", "file": "Lato-Regular.ttf", "weight": 400},
+  {"alias": "ec-body", "file": "Lato-Black.ttf", "weight": 900},
+  {"alias": "ec-hand", "file": "AmaticSC-Bold.ttf", "weight": 700}
+ ],
+ "palette": {"bg": "#e9dfcb", "paper": "#fbf7ef", "kraft": "#c9a47c", "ink": "#1d1b19", "muted": "#5b544b",
+             "red": "#d9412a", "blue": "#2d6fa3", "yellow": "#f2c230", "green": "#3f8a57", "tape": "rgba(255, 252, 240, 0.62)"},
+ "brand_roles": ["red", "blue", "yellow"],
+ "logo_on": "light",
+ "min": {"title": 3.4, "beat": 3.8, "diagram": 5.5, "source": 3.4, "end": 3.0},
+ "three": false
+}

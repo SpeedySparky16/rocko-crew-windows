@@ -1,0 +1,41 @@
+<template>
+  <!-- collage / end: the closing line on a torn colour sheet, a hand-written call to action, small print; brand logo
+       when a brand is given. Fields: line, cta, disclaimer -->
+  <style>
+{{{fontface}}}
+{{{kitcss}}}
+    #root { {{{palette}}} }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-sheet { left: 160px; top: 230px; width: 1320px; }
+    #{{sid}}-sheet .face { position: relative; padding: 60px 80px 70px; background: var(--red); font-family: "ec-display", sans-serif;
+      font-size: 104px; line-height: 1.04; text-transform: uppercase; color: var(--paper); }
+    #{{sid}}-sheet .tape { left: -40px; top: 30px; width: 150px; }
+    #{{sid}}-cta { position: absolute; left: 200px; top: 700px; width: 1300px; font-family: "ec-hand", cursive; font-weight: 700;
+      font-size: 78px; line-height: 1; color: var(--ink); }
+    #{{sid}}-small { position: absolute; left: 200px; top: 900px; width: 1300px; font-family: "ec-body", sans-serif; font-size: 30px; color: var(--muted); }
+    #{{sid}}-logo { position: absolute; right: 170px; top: 800px; height: 150px; width: auto; }
+    #{{sid}}-dot { left: 1540px; top: 160px; width: 220px; height: 220px; }
+    #{{sid}}-dot .face { background: var(--blue); border-radius: 50%; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-dot" class="cut"><div class="face"></div></div>
+      <div id="{{sid}}-sheet" class="cut"><div class="face torn" data-amp="1.6">{{line}}</div><div class="tape"></div></div>
+      <div id="{{sid}}-cta">{{cta}}</div>
+      <div id="{{sid}}-small">{{disclaimer}}</div>
+      {{#logo}}<img id="{{sid}}-logo" src="{{logo}}" alt="" />{{/logo}}
+    </div>
+  </div>
+  <script>
+{{{kitjs}}}
+    const tl = gsap.timeline({ paused: true });
+    ecTear(document.querySelector('[data-composition-id="{{sid}}"]'), {{index}} * 7);
+    tl.fromTo("#{{sid}}-dot", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 0);
+    tl.fromTo("#{{sid}}-sheet", { opacity: 0, scale: 1.25, rotation: 6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(1.6)" }, 0.1);
+    tl.fromTo("#{{sid}}-cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.6);
+    tl.fromTo("#{{sid}}-small", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9);
+    if (document.getElementById("{{sid}}-logo")) tl.fromTo("#{{sid}}-logo", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.8);
+    tl.fromTo("#{{sid}}-dot", { y: 0 }, { y: 30, duration: {{dur}}, ease: "none" }, 0);
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

@@ -1,0 +1,20 @@
+{
+ "title": "The Secret Life of a Lost Sock",
+ "kit": "collage",
+ "example": true,
+ "note": "Sample episode for the kit. The sock journey and every figure here are invented for the demo.",
+ "beats": [
+  {"type": "title", "say": "Where do lost socks actually go?", "title": "The Secret Life of a Lost Sock", "kicker": "an example episode"},
+  {"type": "beat", "say": "Most lost socks never leave the house.", "text": "Most lost socks never leave the house at all.",
+   "highlight": "never leave the house", "note": "Made-up fact for this demo!"},
+  {"type": "diagram", "say": "Here is the usual escape route.", "title": "The escape route",
+   "nodes": [{"label": "Laundry basket", "note": "drops one"}, {"label": "Washer drum", "note": "hides in the seal"},
+             {"label": "Dryer", "note": "static cling"}, {"label": "Under the bed", "note": "found in spring"}]},
+  {"type": "source", "say": "These notes are invented.", "heading": "Notes",
+   "sources": [{"label": "Household sock survey (invented)", "detail": "A pretend count, made up for this sample"},
+               {"label": "Washer manual, page 12 (invented)", "detail": "Example citation only"}],
+   "note": "Every figure here is made up."},
+  {"type": "end", "say": "Check the seal.", "line": "Check the seal before you blame the dryer.",
+   "cta": "Next: the mystery of the missing lid", "disclaimer": "Example episode. Invented story and sources."}
+ ]
+}

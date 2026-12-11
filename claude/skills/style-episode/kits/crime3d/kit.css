@@ -1,0 +1,4 @@
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .glass { position: absolute; background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.08); border-left: 6px solid var(--accent); }
+    .mono { font-family: "ec-mono", monospace; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+    .vignette { position: absolute; inset: 0; background: radial-gradient(1300px 800px at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55)); }

@@ -1,0 +1,37 @@
+<template>
+  <!-- finance / end: closing line, call to action, small print; brand logo when a brand is given. Fields: line, cta, disclaimer -->
+  <style>
+{{{fontface}}}
+    #root { position: absolute; inset: 0; overflow: hidden; {{{palette}}} background: var(--bg);
+      background-image: radial-gradient(1000px 600px at 80% 80%, rgba(255, 193, 69, 0.10), transparent 60%),
+        linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: auto, 80px 80px, 80px 80px; }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-line { position: absolute; left: 192px; top: 330px; width: 1250px; font-family: "ec-display", sans-serif; font-weight: 800;
+      font-size: 96px; line-height: 1.06; color: var(--ink); }
+    #{{sid}}-bar { position: absolute; left: 192px; top: 296px; width: 120px; height: 10px; background: var(--accent); transform-origin: 0 50%; }
+    #{{sid}}-cta { position: absolute; left: 192px; top: 640px; width: 1200px; font-family: "ec-body", sans-serif; font-weight: 700;
+      font-size: 40px; color: var(--accent2); }
+    #{{sid}}-small { position: absolute; left: 192px; top: 900px; width: 1300px; font-family: "ec-mono", monospace; font-weight: 500;
+      font-size: 28px; letter-spacing: 1px; color: var(--muted); }
+    #{{sid}}-logo { position: absolute; right: 192px; top: 820px; height: 140px; width: auto; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage">
+      <div id="{{sid}}-bar"></div>
+      <div id="{{sid}}-line">{{line}}</div>
+      <div id="{{sid}}-cta">{{cta}}</div>
+      <div id="{{sid}}-small">{{disclaimer}}</div>
+      {{#logo}}<img id="{{sid}}-logo" src="{{logo}}" alt="" />{{/logo}}
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#{{sid}}-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#{{sid}}-line", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#{{sid}}-cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+    tl.fromTo("#{{sid}}-small", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.8);
+    if (document.getElementById("{{sid}}-logo")) tl.fromTo("#{{sid}}-logo", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.7);
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

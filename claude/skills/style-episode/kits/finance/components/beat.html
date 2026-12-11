@@ -1,0 +1,66 @@
+<template>
+  <!-- finance / beat: one statement with a highlighted phrase, and a stat card whose number counts up.
+       Fields: text, highlight, stat {label, value, prefix, suffix, decimals, change, dir: up|down} -->
+  <style>
+{{{fontface}}}
+    #root { position: absolute; inset: 0; overflow: hidden; {{{palette}}} background: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 80px 80px; }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-copy { position: absolute; left: 192px; top: 290px; width: 840px; height: 470px; display: flex; flex-direction: column;
+      justify-content: center; gap: 30px; }
+    #{{sid}}-copy.wide { width: 1400px; }
+    #{{sid}}-num { font-family: "ec-mono", monospace; font-weight: 600; font-size: 28px; letter-spacing: 4px; color: var(--muted); }
+    #{{sid}}-text { font-family: "ec-body", sans-serif; font-weight: 700; font-size: 66px; line-height: 1.2; color: var(--ink); }
+    #{{sid}}-text .hl { color: var(--accent2); background-image: linear-gradient(var(--accent2), var(--accent2));
+      background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 6px; }
+    #{{sid}}-card { position: absolute; left: 1110px; top: 290px; width: 618px; height: 470px; background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.45); padding: 56px 60px; }
+    #{{sid}}-label { font-family: "ec-mono", monospace; font-weight: 600; font-size: 28px; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); }
+    #{{sid}}-value { margin-top: 34px; font-family: "ec-display", sans-serif; font-weight: 800; font-size: 150px; line-height: 1; color: var(--ink);
+      letter-spacing: -3px; white-space: nowrap; }
+    #{{sid}}-chip { margin-top: 44px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+      font-family: "ec-mono", monospace; font-weight: 700; font-size: 30px; }
+    #{{sid}}-chip.up { color: var(--up); background: rgba(54, 211, 153, 0.12); }
+    #{{sid}}-chip.down { color: var(--down); background: rgba(255, 107, 107, 0.12); }
+    #{{sid}}-chip svg { width: 22px; height: 18px; }
+    #{{sid}}-chip.up .pd, #{{sid}}-chip.down .pu { display: none; }
+    #{{sid}}-rule { position: absolute; left: 1110px; top: 800px; width: 618px; height: 4px; background: var(--accent); transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage" data-layout-allow-overflow>
+      <div id="{{sid}}-copy" class="{{^stat}}wide{{/stat}}">
+        <div id="{{sid}}-num">{{index}} / {{total}}</div>
+        <div id="{{sid}}-text">{{{text_html}}}</div>
+      </div>
+      {{#stat}}
+      <div id="{{sid}}-card">
+        <div id="{{sid}}-label">{{label}}</div>
+        <div id="{{sid}}-value">{{prefix}}0{{suffix}}</div>
+        <div id="{{sid}}-chip" class="{{dir}}"><svg viewBox="0 0 22 18"><path class="pu" d="M11 0 L22 18 L0 18 Z" fill="currentColor"/><path class="pd" d="M0 0 L22 0 L11 18 Z" fill="currentColor"/></svg>{{change}}</div>
+      </div>
+      <div id="{{sid}}-rule"></div>
+      {{/stat}}
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const data = {{{json}}};
+    tl.fromTo("#{{sid}}-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+    tl.fromTo("#{{sid}}-text", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    if (data.stat) {
+      const s = data.stat, el = document.getElementById("{{sid}}-value"), dec = s.decimals || 0;
+      const show = (v) => { el.textContent = (s.prefix || "") + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (s.suffix || ""); };
+      show(s.value);                                 // shrink the number until its final value fits the card
+      for (let fs = 150; el.scrollWidth > el.clientWidth && fs > 60; ) { fs -= 6; el.style.fontSize = fs + "px"; }
+      show(0);
+      const n = { v: 0 };
+      tl.fromTo("#{{sid}}-card", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.fromTo(n, { v: 0 }, { v: s.value, duration: 1.3, ease: "power2.out", onUpdate: () => show(n.v) }, 0.55);
+      tl.fromTo("#{{sid}}-chip", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.6);
+      tl.fromTo("#{{sid}}-rule", { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power2.out" }, 0.55);
+    }
+    tl.to("#{{sid}}-stage", { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

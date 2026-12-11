@@ -1,0 +1,39 @@
+<template>
+  <!-- finance / source: numbered source list on a ledger panel. Fields: heading, sources[{label, detail}], note -->
+  <style>
+{{{fontface}}}
+    #root { position: absolute; inset: 0; overflow: hidden; {{{palette}}} background: var(--bg);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 80px 80px; }
+    #{{sid}}-stage { position: absolute; inset: 0; }
+    #{{sid}}-panel { position: absolute; left: 192px; top: 170px; width: 1536px; height: 740px; background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 70px 90px; }
+    #{{sid}}-head { font-family: "ec-display", sans-serif; font-weight: 800; font-size: 60px; color: var(--ink); }
+    #{{sid}}-list { margin-top: 44px; display: flex; flex-direction: column; gap: 30px; }
+    .{{sid}}-row { display: flex; gap: 34px; align-items: baseline; padding-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .{{sid}}-row b { font-family: "ec-mono", monospace; font-weight: 700; font-size: 30px; color: var(--accent); width: 70px; flex: none; }
+    .{{sid}}-row .l { font-family: "ec-body", sans-serif; font-weight: 700; font-size: 36px; color: var(--ink); }
+    .{{sid}}-row .d { font-family: "ec-body", sans-serif; font-weight: 400; font-size: 28px; color: var(--muted); margin-top: 6px; }
+    #{{sid}}-note { position: absolute; left: 282px; top: 830px; font-family: "ec-mono", monospace; font-weight: 600; font-size: 28px;
+      letter-spacing: 2px; color: var(--accent2); }
+  </style>
+  <div id="root" data-composition-id="{{sid}}" data-width="{{W}}" data-height="{{H}}">
+    <div id="{{sid}}-stage">
+      <div id="{{sid}}-panel">
+        <div id="{{sid}}-head">{{heading}}</div>
+        <div id="{{sid}}-list">
+          {{#sources}}<div class="{{sid}}-row"><b>[{{i}}]</b><div><div class="l">{{label}}</div><div class="d">{{detail}}</div></div></div>{{/sources}}
+        </div>
+      </div>
+      <div id="{{sid}}-note">{{note}}</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#{{sid}}-panel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo(".{{sid}}-row", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.15 }, 0.35);
+    tl.fromTo("#{{sid}}-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9);
+    tl.to("#{{sid}}-stage", { opacity: 0, duration: 0.35, ease: "power2.in" }, {{out}});
+    window.__timelines["{{sid}}"] = tl;
+  </script>
+</template>

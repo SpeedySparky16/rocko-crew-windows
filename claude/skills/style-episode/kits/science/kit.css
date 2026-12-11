@@ -1,0 +1,9 @@
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: var(--bg);
+      background-image: radial-gradient(900px 700px at 88% 12%, rgba(47, 111, 228, 0.10), transparent 70%),
+        radial-gradient(800px 650px at 8% 92%, rgba(18, 181, 165, 0.12), transparent 70%),
+        radial-gradient(circle, rgba(28, 37, 65, 0.07) 2px, transparent 2.5px);
+      background-size: auto, auto, 48px 48px; }
+    .bub { position: absolute; border-radius: 50%; border: 6px solid currentColor; opacity: 0.55; }
+    .card { position: absolute; background: var(--panel); border-radius: 36px; box-shadow: 0 24px 60px rgba(28, 37, 65, 0.12); }
+    .pill { display: inline-block; padding: 10px 26px; border-radius: 999px; font-family: "ec-body", sans-serif; font-weight: 700;
+      font-size: 30px; letter-spacing: 1px; }

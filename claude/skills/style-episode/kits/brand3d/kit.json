@@ -1,0 +1,16 @@
+{
+ "name": "brand3d",
+ "label": "3D brand explainer: one hero product on a pedestal in a soft studio (three.js), glass text panels, feature pillars",
+ "fonts": [
+  {"alias": "ec-display", "file": "Poppins-Bold.ttf", "weight": 700},
+  {"alias": "ec-body", "file": "Poppins-Regular.ttf", "weight": 400},
+  {"alias": "ec-body", "file": "Poppins-SemiBold.ttf", "weight": 600}
+ ],
+ "palette": {"bg": "#0f1117", "floor": "#171a22", "pedestal": "#262a35", "mug": "#ece7df", "ink": "#f5f7fb", "muted": "#a7afc0",
+             "glass": "rgba(15, 17, 23, 0.84)", "accent": "#ffb347", "accent2": "#8a6cff"},
+ "brand_roles": ["accent", "accent2"],
+ "logo_on": "dark",
+ "min": {"title": 3.4, "beat": 3.6, "features": 5.0, "source": 3.0, "end": 3.0},
+ "three": true,
+ "three_addons": ["environments/RoomEnvironment.js", "geometries/RoundedBoxGeometry.js"]
+}
