@@ -18,7 +18,8 @@ Built on a Mac and not yet tested on Windows: report anything that breaks.
 3. Start a Claude Code session in the folder and type `/rocko` (or `/edit-crew`).
 
 ## Make it yours
-- Add a brand: copy `brands/_template/` to `brands/<your-brand>/`, fill in `BRAND.md`, run `py library.py`. Copy `styles/example.json` for colours and fonts.
+- **Build your brand kit:** run `py brand_setup.py`. It interviews you in about 90 questions (identity, people and names, colours, fonts, logos, series, long form, reels, titles and thumbnails, voice, audio, colour grading, sponsors, assets) and builds `brands/<brand>/`, `styles/<brand>.json`, `brand_kit/<brand>/` (naming, voice, assets lists) and empty `assets/<brand>/` folders. It saves after each section; skip anything with Enter. Or type `/brand-kit` in Claude Code and answer in chat.
+  By hand: copy `brands/_template/` to `brands/<your-brand>/`, fill in `BRAND.md`, run `py library.py`. Copy `styles/example.json` for colours and fonts.
 - Your music, LUTs, fonts and footage are NOT included. Check licences before you publish anything. Add-ons keep their own licences.
 
 ## Not ready out of the box on Windows

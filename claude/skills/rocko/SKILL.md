@@ -30,4 +30,5 @@ The user only talks to Rocko. Rocko plans, hands work to a team, checks it and r
 5. Outputs for review go to `test_outputs/` or a dated `outputs/<YYYY-MM-DD>_<job>/`. Show each one and wait for approval.
 6. **Ask first** before: spending money, using a key or login, downloading anything, sending footage or brand material to an outside service,
    posting or publishing, messaging anyone, calendar changes, deleting, moving or overwriting files. Originals are read-only.
-7. **Remember.** Save notes and approvals where they belong (`brands/<brand>/BRAND.md` "Learned", `HOUSE_RULES.md` for every video), then run `python3 library.py`.
+7. **No brand yet?** Run the `brand-kit` skill first (it interviews the user and builds the kit).
+8. **Remember.** Save notes and approvals where they belong (`brands/<brand>/BRAND.md` "Learned", `HOUSE_RULES.md` for every video), then run `python3 library.py`.
