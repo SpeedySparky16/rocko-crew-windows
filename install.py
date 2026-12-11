@@ -3,12 +3,18 @@
   python3 install.py                  (Windows: py install.py)
   --python P   use a Python that already has the packages     --ffmpeg F   use this ffmpeg
   --claude-dir D  install somewhere other than ~/.claude      --no-plugin  skip registering the team plugin
+  --no-build   skip building the add-on tools (npm install, extra pip packages, browser)
+  --no-addon-skills   do not install the add-on skills globally (Rocko still reads them from addons/)
 Anything already installed under the same names is moved to <claude dir>/rocko-backups/ first."""
 import argparse, json, os, shutil, subprocess, sys, time, venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 NEEDS = ["numpy", "faster-whisper", "imageio-ffmpeg", "pillow"]
+# free tools the add-ons use; each is tried on its own so one failure does not stop the rest
+EXTRAS = ["auto-editor", "scenedetect[opencv]", "markitdown[pdf,docx,pptx,xlsx]", "yt-dlp", "silero-vad",
+          "mediapipe", "opencv-python", "whisperx"]
+PAID = {"style-sampling", "reverse-any-video"}      # need a paid HyperFrames plan: never installed
 WIN = os.name == "nt"
 
 
@@ -18,6 +24,8 @@ def main():
     ap.add_argument("--python")
     ap.add_argument("--ffmpeg")
     ap.add_argument("--no-plugin", action="store_true")
+    ap.add_argument("--no-build", action="store_true")
+    ap.add_argument("--no-addon-skills", action="store_true")
     a = ap.parse_args()
     if sys.version_info < (3, 10):
         sys.exit("Python 3.10 or newer is needed")
@@ -100,6 +108,43 @@ def main():
         if f.name.startswith("ec-"):
             copy_filled(f, claude / "skills" / "edit-crew" / "agents-copy" / f.name)
 
+    # every add-on skill (content, three.js, ui-ux, ghost-editor, last30days ...) is installed globally too
+    addon_skills = []
+    if not a.no_addon_skills:
+        have = {s.name for s in skills}
+        top = []
+        for f in sorted((ROOT / "addons").rglob("SKILL.md")):
+            d = f.parent
+            if "node_modules" in d.parts or "reference" in d.parts or "_incoming" in d.parts or d.name in PAID or d.name in have:
+                continue
+            if any(t in d.parents for t in top):         # a skill's own sub-skill: the parent covers it
+                continue
+            top.append(d)
+        for d in top:
+            move_old(claude / "skills" / d.name)
+            for f in d.rglob("*"):
+                if f.is_file() and not f.name.startswith("._") and "node_modules" not in f.parts:
+                    copy_filled(f, claude / "skills" / d.name / f.relative_to(d))
+            addon_skills.append(d.name)
+        print(f"Installed {len(addon_skills)} add-on skills")
+
+    if not a.no_build:                                  # build the tools the add-ons run on
+        node = ROOT / "tools" / "node"
+        npm = shutil.which("npm")
+        if npm and (node / "package.json").exists():
+            print("Installing HyperFrames and Playwright (npm install in tools/node)")
+            subprocess.run([npm, "install", "--no-fund", "--no-audit"], cwd=node, shell=WIN, check=False)
+            npx = shutil.which("npx")
+            if npx:
+                subprocess.run([npx, "playwright", "install", "chromium"], cwd=node, shell=WIN, check=False)
+        else:
+            print("Node.js not found: install it from nodejs.org, then run  npm install  in tools/node (video rebuilds need it)")
+        for pkg in EXTRAS:
+            print("Installing", pkg)
+            r = subprocess.run([python, "-m", "pip", "install", pkg], capture_output=True, text=True)
+            if r.returncode:
+                print("  skipped", pkg, "(" + (r.stderr.strip().splitlines() or ["failed"])[-1][:120] + ")")
+
     if sys.platform == "darwin" and (ROOT / "styles" / "card.swift").exists():
         if shutil.which("swiftc"):
             (ROOT / "bin").mkdir(exist_ok=True)
@@ -117,7 +162,7 @@ def main():
         for s in steps:
             print("  claude " + " ".join(f'"{x}"' if " " in x else x for x in s))
 
-    print(f"\nInstalled {len(skills)} skills and {len(agents)} agents (editing crew and legal team) into {claude}")
+    print(f"\nInstalled {len(skills)} skills (+{len(addon_skills)} add-on skills) and {len(agents)} agents (editing crew and legal team) into {claude}")
     subprocess.run([python, str(ROOT / "check.py"), "--claude-dir", str(claude)])
     print("\nStart a new Claude Code session and type /rocko")
 

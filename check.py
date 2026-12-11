@@ -24,6 +24,10 @@ for name in sorted(p.name for p in (ROOT / "claude" / "skills").iterdir()):
 for name in ("hyperframes", "hyperframes-cli", "hyperframes-registry", "media-use"):
     if (ROOT / "addons" / "hyperframes" / name / "SKILL.md").exists():
         line((claude / "skills" / name / "SKILL.md").exists(), f"skill {name}")
+n = sum(1 for f in (ROOT / "addons").rglob("SKILL.md") if (claude / "skills" / f.parent.name / "SKILL.md").exists())
+line(n > 0 or not (ROOT / "addons").exists(), f"{n} add-on skills installed globally")
+nm = ROOT / "tools" / "node" / "node_modules" / "hyperframes"
+line(nm.exists(), "HyperFrames built (tools/node npm install)")
 for f in sorted((ROOT / "claude" / "agents").glob("*.md")):
     if not (claude / "agents" / f.name).exists():
         line(False, f"agent {f.stem}")
