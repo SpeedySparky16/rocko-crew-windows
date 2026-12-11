@@ -21,7 +21,10 @@ line(bool(cfg), "config.json written (run install.py)")
 for name in sorted(p.name for p in (ROOT / "claude" / "skills").iterdir()):
     f = claude / "skills" / name / "SKILL.md"
     line(f.exists() and "{{ROCKO}}" not in f.read_text(encoding="utf-8"), f"skill {name}")
-for f in sorted((ROOT / "claude" / "agents").glob("ec-*.md")):
+for name in ("hyperframes", "hyperframes-cli", "hyperframes-registry", "media-use"):
+    if (ROOT / "addons" / "hyperframes" / name / "SKILL.md").exists():
+        line((claude / "skills" / name / "SKILL.md").exists(), f"skill {name}")
+for f in sorted((ROOT / "claude" / "agents").glob("*.md")):
     if not (claude / "agents" / f.name).exists():
         line(False, f"agent {f.stem}")
 missing = []

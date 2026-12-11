@@ -84,11 +84,21 @@ def main():
         for f in s.rglob("*"):
             if f.is_file() and not f.name.startswith("._"):
                 copy_filled(f, dest / f.relative_to(s))
-    agents = sorted((ROOT / "claude" / "agents").glob("ec-*.md"))
+    # the HyperFrames skills (video from HTML, CLI, ready-made blocks, media) are installed globally too
+    for name in ("hyperframes", "hyperframes-cli", "hyperframes-registry", "media-use"):
+        s = ROOT / "addons" / "hyperframes" / name
+        if (s / "SKILL.md").exists():
+            move_old(claude / "skills" / name)
+            for f in s.rglob("*"):
+                if f.is_file() and not f.name.startswith("._"):
+                    copy_filled(f, claude / "skills" / name / f.relative_to(s))
+            skills.append(s)
+    agents = sorted((ROOT / "claude" / "agents").glob("*.md"))     # edit crew (ec-*) and legal team (legal-*)
     for f in agents:
         move_old(claude / "agents" / f.name)
         copy_filled(f, claude / "agents" / f.name)
-        copy_filled(f, claude / "skills" / "edit-crew" / "agents-copy" / f.name)
+        if f.name.startswith("ec-"):
+            copy_filled(f, claude / "skills" / "edit-crew" / "agents-copy" / f.name)
 
     if sys.platform == "darwin" and (ROOT / "styles" / "card.swift").exists():
         if shutil.which("swiftc"):
@@ -107,7 +117,7 @@ def main():
         for s in steps:
             print("  claude " + " ".join(f'"{x}"' if " " in x else x for x in s))
 
-    print(f"\nInstalled {len(skills)} skills and {len(agents)} editing agents into {claude}")
+    print(f"\nInstalled {len(skills)} skills and {len(agents)} agents (editing crew and legal team) into {claude}")
     subprocess.run([python, str(ROOT / "check.py"), "--claude-dir", str(claude)])
     print("\nStart a new Claude Code session and type /rocko")
 
